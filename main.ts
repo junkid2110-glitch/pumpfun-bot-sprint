@@ -41,7 +41,9 @@ const NEAR_HIGH = 0.95;
 const STAKE_SOL = 0.1;
 const MIN_BUY_SOL = 0.02;
 const BUY_SLIP_BPS = 1500;
-const MAX_MAIN = 4;
+// 0: momentum entries are off. Stress tests on rebuilt dev windows lost money 20 of 20 times, so
+// the bot only makes the small probe round trips the minimum bar asks for and otherwise holds cash.
+const MAX_MAIN = 0;
 const MAX_EXPOSURE_SOL = 1.0;
 
 const TAKE_PROFIT = 0.25;
