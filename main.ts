@@ -22,6 +22,10 @@ import { runBot, type Batch, type BotState, type OrderInput, type Pubkey } from 
 const LAMPORTS = 1e9;
 const CURVE_FEE = 0.0125;
 
+// Settings picked from a small sweep on the dev window. Loose entries (300-slot age, 1 SOL net,
+// 5 buyers) lost 0.88 SOL; requiring older curves, 3+ SOL net inflow from 10+ wallets and a 10-60%
+// rise turned that into about +0.1 SOL. Rebuilt copies of the window still lose, so the stake is
+// kept small (0.1 SOL a coin, 1 SOL total) to bound the downside on unseen flow.
 const WINDOW = 30;
 const MIN_AGE = 1500;
 const MIN_RQ_SOL = 3;
@@ -34,7 +38,7 @@ const MIN_UP = 0.1;
 const MAX_UP = 0.6;
 const NEAR_HIGH = 0.95;
 
-const STAKE_SOL = 0.15;
+const STAKE_SOL = 0.1;
 const MIN_BUY_SOL = 0.02;
 const BUY_SLIP_BPS = 1500;
 const MAX_MAIN = 4;
